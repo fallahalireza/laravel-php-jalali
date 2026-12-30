@@ -1,0 +1,85 @@
+{
+    "name": "alirezafallah/laravel-php-jalali",
+    "description": "A modern, immutable, spec-driven Jalali (Solar Hijri) date library for Laravel PHP.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": [
+        "alirezafallah",
+        "laravel",
+        "jalali",
+        "shamsi",
+        "persian-date",
+        "solar-hijri",
+        "calendar"
+    ],
+    "homepage": "https://github.com/alirezafallah/laravel-php-jalali",
+    "authors": [
+        {
+            "name": "Alireza Fallah",
+            "email": "70032867+fallahalireza@users.noreply.github.com",
+            "role": "Developer"
+        }
+    ],
+    "require": {
+        "php": "^8.3",
+        "illuminate/contracts": "^11.0|^12.0|^13.0",
+        "illuminate/database": "^11.0|^12.0|^13.0",
+        "illuminate/support": "^11.0|^12.0|^13.0",
+        "illuminate/validation": "^11.0|^12.0|^13.0",
+        "illuminate/view": "^11.0|^12.0|^13.0",
+        "psr/clock": "^1.0"
+    },
+    "require-dev": {
+        "hekmatinasser/verta": "^9.0",
+        "larastan/larastan": "^3.0",
+        "laravel/pint": "^1.20",
+        "morilog/jalali": "^3.5",
+        "orchestra/testbench": "^9.0|^10.0|^11.0",
+        "pestphp/pest": "^4.0|^5.0",
+        "phpbench/phpbench": "^1.7",
+        "phpstan/phpstan": "^2.0"
+    },
+    "suggest": {
+        "ext-intl": "Enables the ICU differential test-suite and IntlDateFormatter interoperability",
+        "nesbot/carbon": "Allows converting Jalali values to and from Carbon"
+    },
+    "autoload": {
+        "psr-4": {
+            "Alirezafallah\\Jalali\\": "src/"
+        },
+        "files": [
+            "src/Laravel/helpers.php"
+        ]
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Alirezafallah\\Jalali\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Alirezafallah\\Jalali\\Laravel\\JalaliServiceProvider"
+            ],
+            "aliases": {
+                "Jalali": "Alirezafallah\\Jalali\\Laravel\\Facades\\Jalali"
+            }
+        }
+    },
+    "scripts": {
+        "test": "pest",
+        "analyse": "phpstan analyse --memory-limit=1G",
+        "lint": "pint --test",
+        "format": "pint",
+        "bench": "phpbench run benchmarks --report=default",
+        "vectors": "php tools/generate-vectors.php"
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

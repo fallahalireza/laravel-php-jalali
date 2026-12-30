@@ -1,0 +1,14 @@
+/vendor/
+/rust/target/
+/rust/Cargo.lock
+/go/*.test
+.phpunit.cache/
+.phpunit.result.cache
+.phpstan.cache/
+/build/
+/coverage/
+*.cache
+.DS_Store
+.idea/
+.vscode/
+composer.lock
