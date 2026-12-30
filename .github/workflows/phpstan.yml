@@ -19,5 +19,5 @@ jobs:
           extensions: intl, mbstring, sqlite3, pdo_sqlite
           coverage: none
           tools: composer:v2
-      - uses: ramsey/composer-install@v3
+      - uses: ramsey/composer-install@v4
       - run: composer analyse

@@ -18,5 +18,5 @@ jobs:
           php-version: '8.5'
           coverage: none
           tools: composer:v2
-      - uses: ramsey/composer-install@v3
+      - uses: ramsey/composer-install@v4
       - run: composer lint
