@@ -1,7 +1,7 @@
 # API reference
 
-All core classes live in `Alirezafallah\Jalali`; the Laravel integration lives in
-`Alirezafallah\Jalali\Laravel`. Unless stated otherwise, methods return a new immutable
+All core classes live in `Fallahalireza\Jalali`; the Laravel integration lives in
+`Fallahalireza\Jalali\Laravel`. Unless stated otherwise, methods return a new immutable
 value and throw one of the exceptions listed at the end.
 
 ## Core value types
@@ -72,7 +72,7 @@ Public readonly fields `int $years`, `int $months`, `int $days`; methods `isZero
 
 ## Calendar math
 
-`Alirezafallah\Jalali\Calendar\SolarHijri`:
+`Fallahalireza\Jalali\Calendar\SolarHijri`:
 
 ```php
 SolarHijri::MIN_YEAR; // -61
@@ -136,7 +136,7 @@ Helpers: `jalali_format($value, ?$format, ?$locale, ?$digits): string`,
 
 ## Exceptions
 
-All implement `Alirezafallah\Jalali\Exceptions\JalaliException`:
+All implement `Fallahalireza\Jalali\Exceptions\JalaliException`:
 
 - `InvalidDateException`
 - `UnsupportedYearException`

@@ -14,7 +14,7 @@ source date. PHP requires an explicit mode (with a safe default):
 | `MonthOverflow::Overflow` | Keep the excess days and roll into following months | `1403-08-01` |
 
 ```php
-use Alirezafallah\Jalali\{JalaliDate, MonthOverflow};
+use Fallahalireza\Jalali\{JalaliDate, MonthOverflow};
 
 JalaliDate::of(1403, 6, 31)->addMonths(1);                                  // 1403-07-30
 JalaliDate::of(1403, 6, 31)->addMonths(1, MonthOverflow::Overflow);         // 1403-08-01
@@ -134,7 +134,7 @@ the input's own timezone.
   so a day across a DST transition may be 23 or 25 elapsed hours.
 
 ```php
-use Alirezafallah\Jalali\JalaliDateTime;
+use Fallahalireza\Jalali\JalaliDateTime;
 
 $beforeDst = JalaliDateTime::of(1400, 1, 1, 23, 30, 0, 0, 'Asia/Tehran');
 $beforeDst->addHours(1)->toJalaliString();  // 1400-01-02T01:30:00+04:30

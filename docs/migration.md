@@ -1,12 +1,12 @@
 # Migration guide
 
 This guide maps common APIs from `morilog/jalali` and `hekmatinasser/verta` to
-`alirezafallah/laravel-php-jalali`. The packages can be installed side by side; our global helper is
+`fallahalireza/laravel-php-jalali`. The packages can be installed side by side; our global helper is
 named `jalali_format()` (not `jalali()`) to avoid collisions.
 
 ## From `morilog/jalali`
 
-| morilog/jalali | alirezafallah/laravel-php-jalali |
+| morilog/jalali | fallahalireza/laravel-php-jalali |
 |---|---|
 | `Jalalian::forge('2024-03-20')` | `JalaliDate::fromDateTime(new DateTimeImmutable('2024-03-20'))` or `JalaliDate::fromGregorian(2024, 3, 20)` |
 | `Jalalian::fromCarbon($carbon)` | `JalaliDate::fromDateTime($carbon)` (date) / `JalaliDateTime::fromDateTime($carbon)` (instant) |
@@ -29,7 +29,7 @@ Key behavioural differences:
 
 ## From `hekmatinasser/verta`
 
-| verta | alirezafallah/laravel-php-jalali |
+| verta | fallahalireza/laravel-php-jalali |
 |---|---|
 | `new Verta('2024-03-20 12:00:00')` | `JalaliDateTime::parse('2024-03-20 12:00:00', timezone: 'UTC')` or `JalaliDateTime::fromDateTime(...)` |
 | `Verta::now()` | `JalaliDateTime::now()` (optional PSR-20 `ClockInterface`) |

@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Alirezafallah\Jalali\Laravel;
+namespace Fallahalireza\Jalali\Laravel;
 
-use Alirezafallah\Jalali\Laravel\Blade\JalaliDateComponent;
-use Alirezafallah\Jalali\Laravel\Query\QueryMacros;
-use Alirezafallah\Jalali\Laravel\Validation\JalaliDateRule;
-use Alirezafallah\Jalali\Laravel\Validation\JalaliDateTimeRule;
-use Alirezafallah\Jalali\Laravel\Validation\JalaliFormatRule;
+use Fallahalireza\Jalali\Laravel\Blade\JalaliDateComponent;
+use Fallahalireza\Jalali\Laravel\Query\QueryMacros;
+use Fallahalireza\Jalali\Laravel\Validation\JalaliDateRule;
+use Fallahalireza\Jalali\Laravel\Validation\JalaliDateTimeRule;
+use Fallahalireza\Jalali\Laravel\Validation\JalaliFormatRule;
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Database\Eloquent\Builder as EloquentBuilder;
 use Illuminate\Database\Query\Builder as QueryBuilder;

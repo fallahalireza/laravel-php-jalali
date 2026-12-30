@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Alirezafallah\Jalali\Laravel\Validation;
+namespace Fallahalireza\Jalali\Laravel\Validation;
 
-use Alirezafallah\Jalali\Exceptions\JalaliException;
-use Alirezafallah\Jalali\JalaliDateTime;
-use Alirezafallah\Jalali\Laravel\JalaliManager;
 use Closure;
+use Fallahalireza\Jalali\Exceptions\JalaliException;
+use Fallahalireza\Jalali\JalaliDateTime;
+use Fallahalireza\Jalali\Laravel\JalaliManager;
 use Illuminate\Contracts\Validation\ValidationRule;
 
 final class JalaliDateTimeRule implements ValidationRule

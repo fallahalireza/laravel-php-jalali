@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-use Alirezafallah\Jalali\Calendar\SolarHijri;
-use Alirezafallah\Jalali\Digits;
-use Alirezafallah\Jalali\Exceptions\JalaliException;
-use Alirezafallah\Jalali\GregorianDate;
-use Alirezafallah\Jalali\JalaliDate;
-use Alirezafallah\Jalali\JalaliDateTime;
-use Alirezafallah\Jalali\Locales;
+use Fallahalireza\Jalali\Calendar\SolarHijri;
+use Fallahalireza\Jalali\Digits;
+use Fallahalireza\Jalali\Exceptions\JalaliException;
+use Fallahalireza\Jalali\GregorianDate;
+use Fallahalireza\Jalali\JalaliDate;
+use Fallahalireza\Jalali\JalaliDateTime;
+use Fallahalireza\Jalali\Locales;
 
 /**
  * @return array<string, mixed>

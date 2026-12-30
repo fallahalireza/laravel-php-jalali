@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Alirezafallah\Jalali\Formatting;
+namespace Fallahalireza\Jalali\Formatting;
 
-use Alirezafallah\Jalali\Digits;
-use Alirezafallah\Jalali\Exceptions\InvalidPatternException;
-use Alirezafallah\Jalali\JalaliDate;
-use Alirezafallah\Jalali\JalaliDateTime;
-use Alirezafallah\Jalali\Locale;
+use Fallahalireza\Jalali\Digits;
+use Fallahalireza\Jalali\Exceptions\InvalidPatternException;
+use Fallahalireza\Jalali\JalaliDate;
+use Fallahalireza\Jalali\JalaliDateTime;
+use Fallahalireza\Jalali\Locale;
 
 /**
  * Formats Jalali dates and datetimes using locale-aware ICU-style patterns.

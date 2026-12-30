@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Alirezafallah\Jalali;
+namespace Fallahalireza\Jalali;
 
-use Alirezafallah\Jalali\Formatting\TextNormalizer;
+use Fallahalireza\Jalali\Formatting\TextNormalizer;
 use InvalidArgumentException;
 
 /**

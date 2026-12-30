@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Alirezafallah\Jalali\Laravel\Blade;
+namespace Fallahalireza\Jalali\Laravel\Blade;
 
-use Alirezafallah\Jalali\JalaliDateTime;
-use Alirezafallah\Jalali\Laravel\JalaliManager;
+use Fallahalireza\Jalali\JalaliDateTime;
+use Fallahalireza\Jalali\Laravel\JalaliManager;
 use Illuminate\View\Component;
 
 /**

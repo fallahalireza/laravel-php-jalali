@@ -33,13 +33,13 @@ git push origin v0.1.0
 
 ## Publish
 
-- **Packagist:** submit `https://github.com/alirezafallah/laravel-php-jalali` once at
+- **Packagist:** submit `https://github.com/fallahalireza/laravel-php-jalali` once at
   `https://packagist.org/packages/submit`. After that, the Packagist GitHub webhook
   publishes each new tag automatically.
 - Verify the package page, README rendering and installation:
 
   ```bash
-  composer show alirezafallah/laravel-php-jalali
+  composer show fallahalireza/laravel-php-jalali
   ```
 
 - Create a GitHub release from the tag with the relevant changelog section. If the package

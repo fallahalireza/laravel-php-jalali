@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Alirezafallah\Jalali;
+namespace Fallahalireza\Jalali;
 
-use Alirezafallah\Jalali\Calendar\SolarHijri;
-use Alirezafallah\Jalali\Exceptions\InvalidDateException;
 use DateTimeImmutable;
 use DateTimeInterface;
 use DateTimeZone;
+use Fallahalireza\Jalali\Calendar\SolarHijri;
+use Fallahalireza\Jalali\Exceptions\InvalidDateException;
 use JsonSerializable;
 use Stringable;
 

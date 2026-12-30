@@ -40,7 +40,7 @@ Rules:
 ### Format examples
 
 ```php
-use Alirezafallah\Jalali\{JalaliDate, JalaliDateTime};
+use Fallahalireza\Jalali\{JalaliDate, JalaliDateTime};
 
 $date = JalaliDate::of(1403, 1, 1);
 
@@ -85,7 +85,7 @@ Aliases accepted by `Locales::get()` and `Locales::byCode()`: `fa`, `fa_IR` → 
 `InvalidLocaleException`.
 
 ```php
-use Alirezafallah\Jalali\{Locales, Locale, Weekday};
+use Fallahalireza\Jalali\{Locales, Locale, Weekday};
 
 $locale = Locales::get('fa-AF');          // or Locales::faAF()
 $locale->code;                            // "fa-AF"
@@ -104,7 +104,7 @@ Locales::codes();                         // ['fa-IR', 'fa-AF', 'en']
 `Digits::ArabicIndic` (`arabic`).
 
 ```php
-use Alirezafallah\Jalali\Digits;
+use Fallahalireza\Jalali\Digits;
 
 Digits::Latin->char(5);                   // "5"
 Digits::Persian->convert('1403');         // "۱۴۰۳"
@@ -135,7 +135,7 @@ YYYY-MM-DD[ T]HH:MM[:SS[.f{1,6}]][ AM|PM|ق.ظ|ب.ظ][Z|±HH:MM|±HHMM]
   defaults to `Asia/Tehran`.
 
 ```php
-use Alirezafallah\Jalali\JalaliDateTime;
+use Fallahalireza\Jalali\JalaliDateTime;
 
 JalaliDateTime::parse('1403-01-01 12:30')->toJalaliString();          // 1403-01-01T12:30:00+03:30
 JalaliDateTime::parse('۱۴۰۳/۰۱/۰۱ ۱۲:۳۰')->toJalaliString();          // 1403-01-01T12:30:00+03:30
@@ -149,7 +149,7 @@ JalaliDateTime::parse('1403-01-01 12:30', timezone: 'Asia/Kabul');
 Pass a pattern to use strict parsing:
 
 ```php
-use Alirezafallah\Jalali\{JalaliDate, JalaliDateTime};
+use Fallahalireza\Jalali\{JalaliDate, JalaliDateTime};
 
 JalaliDate::parse('1403/01/01', 'yyyy/MM/dd');
 JalaliDate::fromFormat('چهارشنبه ۱ فروردین ۱۴۰۳', 'EEEE d MMMM yyyy', 'fa-IR');
@@ -189,7 +189,7 @@ Pattern parsing rules:
 
 ## Errors
 
-All core exceptions implement `Alirezafallah\Jalali\Exceptions\JalaliException`:
+All core exceptions implement `Fallahalireza\Jalali\Exceptions\JalaliException`:
 
 | Exception | Raised when |
 |---|---|

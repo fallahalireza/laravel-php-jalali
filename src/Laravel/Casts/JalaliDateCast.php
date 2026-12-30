@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Alirezafallah\Jalali\Laravel\Casts;
+namespace Fallahalireza\Jalali\Laravel\Casts;
 
-use Alirezafallah\Jalali\GregorianDate;
-use Alirezafallah\Jalali\JalaliDate;
-use Alirezafallah\Jalali\Laravel\JalaliManager;
 use DateTimeInterface;
+use Fallahalireza\Jalali\GregorianDate;
+use Fallahalireza\Jalali\JalaliDate;
+use Fallahalireza\Jalali\Laravel\JalaliManager;
 use Illuminate\Contracts\Database\Eloquent\CastsAttributes;
 use Illuminate\Contracts\Database\Eloquent\SerializesCastableAttributes;
 use Illuminate\Database\Eloquent\Model;

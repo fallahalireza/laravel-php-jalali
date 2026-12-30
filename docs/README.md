@@ -1,6 +1,6 @@
 # laravel-php-jalali documentation
 
-`alirezafallah/laravel-php-jalali` is a modern, immutable Jalali (Solar Hijri) calendar
+`fallahalireza/laravel-php-jalali` is a modern, immutable Jalali (Solar Hijri) calendar
 library for PHP 8.3+ with first-class Laravel 11–13 integration and a
 language-agnostic specification.
 

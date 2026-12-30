@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Alirezafallah\Jalali\Laravel\Query;
+namespace Fallahalireza\Jalali\Laravel\Query;
 
-use Alirezafallah\Jalali\JalaliDate;
 use Closure;
+use Fallahalireza\Jalali\JalaliDate;
 use Illuminate\Database\Query\Builder;
 
 /**

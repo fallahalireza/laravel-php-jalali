@@ -2,6 +2,6 @@
 
 declare(strict_types=1);
 
-use Alirezafallah\Jalali\Tests\TestCase;
+use Fallahalireza\Jalali\Tests\TestCase;
 
 uses(TestCase::class)->in('Laravel');

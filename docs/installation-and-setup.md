@@ -12,7 +12,7 @@
 ## Install with Composer
 
 ```bash
-composer require alirezafallah/laravel-php-jalali
+composer require fallahalireza/laravel-php-jalali
 ```
 
 Until the package is listed on Packagist, use a path repository:
@@ -20,19 +20,19 @@ Until the package is listed on Packagist, use a path repository:
 ```json
 {
     "repositories": [
-        { "type": "path", "url": "/srv/dev/packages/alirezafallah/laravel-php-jalali" }
+        { "type": "path", "url": "/srv/dev/packages/fallahalireza/laravel-php-jalali" }
     ],
     "require": {
-        "alirezafallah/laravel-php-jalali": "*@dev"
+        "fallahalireza/laravel-php-jalali": "*@dev"
     }
 }
 ```
 
 ## Laravel auto-discovery
 
-`Alirezafallah\Jalali\Laravel\JalaliServiceProvider` is registered through Laravel's
+`Fallahalireza\Jalali\Laravel\JalaliServiceProvider` is registered through Laravel's
 package discovery, and the `Jalali` facade alias points to
-`Alirezafallah\Jalali\Laravel\Facades\Jalali`. No manual provider registration is needed.
+`Fallahalireza\Jalali\Laravel\Facades\Jalali`. No manual provider registration is needed.
 
 Publish the configuration and translations if you want to edit them:
 
@@ -71,7 +71,7 @@ recommended (index-friendly `DATE`/`DATETIME` columns compatible with SQL date f
 ## Verify the installation
 
 ```php
-use Alirezafallah\Jalali\JalaliDate;
+use Fallahalireza\Jalali\JalaliDate;
 
 echo JalaliDate::of(1403, 1, 1)->toGregorian()->toDateString(); // 2024-03-20
 echo JalaliDate::fromGregorian(2024, 3, 20)->toJalaliString();    // 1403-01-01
@@ -80,7 +80,7 @@ echo JalaliDate::fromGregorian(2024, 3, 20)->toJalaliString();    // 1403-01-01
 The Laravel container should resolve the manager:
 
 ```php
-use Alirezafallah\Jalali\Laravel\JalaliManager;
+use Fallahalireza\Jalali\Laravel\JalaliManager;
 
 $manager = app(JalaliManager::class);
 $manager->today()->toJalaliString();

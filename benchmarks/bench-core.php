@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 require __DIR__.'/../vendor/autoload.php';
 
-use Alirezafallah\Jalali\JalaliDate;
-use Alirezafallah\Jalali\MonthOverflow;
+use Fallahalireza\Jalali\JalaliDate;
+use Fallahalireza\Jalali\MonthOverflow;
 
 const N = 100_000;
 

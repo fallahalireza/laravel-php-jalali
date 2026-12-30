@@ -2,21 +2,21 @@
 
 declare(strict_types=1);
 
-namespace Alirezafallah\Jalali;
+namespace Fallahalireza\Jalali;
 
-use Alirezafallah\Jalali\Calendar\SolarHijri;
-use Alirezafallah\Jalali\Exceptions\InvalidDateException;
-use Alirezafallah\Jalali\Exceptions\JalaliException;
-use Alirezafallah\Jalali\Exceptions\ParseException;
-use Alirezafallah\Jalali\Formatting\Formatter;
-use Alirezafallah\Jalali\Formatting\Parser;
-use Alirezafallah\Jalali\Formatting\RelativeTime;
-use Alirezafallah\Jalali\Formatting\TextNormalizer;
-use Alirezafallah\Jalali\Support\OffsetTimezone;
-use Alirezafallah\Jalali\Support\Timezone;
 use DateTimeImmutable;
 use DateTimeInterface;
 use DateTimeZone;
+use Fallahalireza\Jalali\Calendar\SolarHijri;
+use Fallahalireza\Jalali\Exceptions\InvalidDateException;
+use Fallahalireza\Jalali\Exceptions\JalaliException;
+use Fallahalireza\Jalali\Exceptions\ParseException;
+use Fallahalireza\Jalali\Formatting\Formatter;
+use Fallahalireza\Jalali\Formatting\Parser;
+use Fallahalireza\Jalali\Formatting\RelativeTime;
+use Fallahalireza\Jalali\Formatting\TextNormalizer;
+use Fallahalireza\Jalali\Support\OffsetTimezone;
+use Fallahalireza\Jalali\Support\Timezone;
 use InvalidArgumentException;
 use JsonSerializable;
 use Psr\Clock\ClockInterface;

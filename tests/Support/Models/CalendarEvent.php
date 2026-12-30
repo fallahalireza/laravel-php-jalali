@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Alirezafallah\Jalali\Tests\Support\Models;
+namespace Fallahalireza\Jalali\Tests\Support\Models;
 
-use Alirezafallah\Jalali\JalaliDate;
-use Alirezafallah\Jalali\JalaliDateTime;
-use Alirezafallah\Jalali\Laravel\Casts\JalaliDateCast;
-use Alirezafallah\Jalali\Laravel\Casts\JalaliDateTimeCast;
+use Fallahalireza\Jalali\JalaliDate;
+use Fallahalireza\Jalali\JalaliDateTime;
+use Fallahalireza\Jalali\Laravel\Casts\JalaliDateCast;
+use Fallahalireza\Jalali\Laravel\Casts\JalaliDateTimeCast;
 use Illuminate\Database\Eloquent\Model;
 
 /**

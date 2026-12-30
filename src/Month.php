@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Alirezafallah\Jalali;
+namespace Fallahalireza\Jalali;
 
-use Alirezafallah\Jalali\Calendar\SolarHijri;
+use Fallahalireza\Jalali\Calendar\SolarHijri;
 
 /**
  * Months of the Solar Hijri calendar in their canonical order.

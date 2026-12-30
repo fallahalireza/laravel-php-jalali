@@ -5,7 +5,7 @@ Thanks for considering a contribution! Please open an issue first for significan
 ## Development setup
 
 ```bash
-git clone https://github.com/alirezafallah/laravel-php-jalali.git
+git clone https://github.com/fallahalireza/laravel-php-jalali.git
 cd laravel-php-jalali
 composer install
 composer test
@@ -24,7 +24,7 @@ composer lint      # Laravel Pint (test mode)
 ```
 
 After changing `spec/data/locales/*.json` or `spec/conformance/v1/*`, sync the `spec/`
-directory to `alirezafallah/laravel-go-jalali` and `alirezafallah/laravel-rust-jalali`.
+directory to `fallahalireza/laravel-go-jalali` and `fallahalireza/laravel-rust-jalali`.
 
 ## Rules for changes
 
@@ -45,8 +45,8 @@ directory to `alirezafallah/laravel-go-jalali` and `alirezafallah/laravel-rust-j
   month ends, DST transitions, Persian/Arabic digits, locale names).
 - **Style:** run `composer format` (Pint, Laravel preset) and keep `strict_types=1`.
 - **Spec and ports:** if you add a vector or change a data file, sync the `spec/`
-  directory to the Go package (`alirezafallah/laravel-go-jalali`) and Rust package
-  (`alirezafallah/laravel-rust-jalali`) and run their conformance tests too.
+  directory to the Go package (`fallahalireza/laravel-go-jalali`) and Rust package
+  (`fallahalireza/laravel-rust-jalali`) and run their conformance tests too.
 - **Documentation:** update the relevant guide in `docs/` when changing behaviour or
   public APIs.
 

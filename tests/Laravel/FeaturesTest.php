@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-use Alirezafallah\Jalali\Exceptions\InvalidPatternException;
-use Alirezafallah\Jalali\JalaliDate;
-use Alirezafallah\Jalali\JalaliDateTime;
-use Alirezafallah\Jalali\Laravel\Validation\JalaliDateRule;
-use Alirezafallah\Jalali\Laravel\Validation\JalaliDateTimeRule;
-use Alirezafallah\Jalali\Laravel\Validation\JalaliFormatRule;
-use Alirezafallah\Jalali\Tests\Support\Models\CalendarEvent;
+use Fallahalireza\Jalali\Exceptions\InvalidPatternException;
+use Fallahalireza\Jalali\JalaliDate;
+use Fallahalireza\Jalali\JalaliDateTime;
+use Fallahalireza\Jalali\Laravel\Validation\JalaliDateRule;
+use Fallahalireza\Jalali\Laravel\Validation\JalaliDateTimeRule;
+use Fallahalireza\Jalali\Laravel\Validation\JalaliFormatRule;
+use Fallahalireza\Jalali\Tests\Support\Models\CalendarEvent;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\DB;

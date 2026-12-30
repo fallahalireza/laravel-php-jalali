@@ -1,6 +1,6 @@
 # Benchmarks
 
-This page reports measured performance of `alirezafallah/laravel-php-jalali` against
+This page reports measured performance of `fallahalireza/laravel-php-jalali` against
 `morilog/jalali` 3.5.0 and `hekmatinasser/verta` 9.3, and compares the core operations of
 the PHP, Go and Rust sibling packages. All numbers were measured on the same machine and
 dataset on **2026-12-30**.

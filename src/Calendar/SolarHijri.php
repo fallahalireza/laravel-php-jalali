@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Alirezafallah\Jalali\Calendar;
+namespace Fallahalireza\Jalali\Calendar;
 
-use Alirezafallah\Jalali\Exceptions\InvalidDateException;
-use Alirezafallah\Jalali\Exceptions\UnsupportedYearException;
-use Alirezafallah\Jalali\GregorianDate;
-use Alirezafallah\Jalali\Weekday;
+use Fallahalireza\Jalali\Exceptions\InvalidDateException;
+use Fallahalireza\Jalali\Exceptions\UnsupportedYearException;
+use Fallahalireza\Jalali\GregorianDate;
+use Fallahalireza\Jalali\Weekday;
 
 /**
  * Pure, dependency-free Solar Hijri (Jalali) calendar arithmetic.

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Alirezafallah\Jalali\Exceptions;
+namespace Fallahalireza\Jalali\Exceptions;
 
 use InvalidArgumentException;
 use Throwable;

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use Alirezafallah\Jalali\Formatting\PersianNumberToWords;
+use Fallahalireza\Jalali\Formatting\PersianNumberToWords;
 
 it('converts numbers to Persian words', function (int $number, string $expected) {
     expect(PersianNumberToWords::convert($number))->toBe($expected);

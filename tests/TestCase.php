@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Alirezafallah\Jalali\Tests;
+namespace Fallahalireza\Jalali\Tests;
 
-use Alirezafallah\Jalali\Laravel\Facades\Jalali;
-use Alirezafallah\Jalali\Laravel\JalaliServiceProvider;
+use Fallahalireza\Jalali\Laravel\Facades\Jalali;
+use Fallahalireza\Jalali\Laravel\JalaliServiceProvider;
 use Illuminate\Foundation\Application;
 use Orchestra\Testbench\TestCase as Orchestra;
 

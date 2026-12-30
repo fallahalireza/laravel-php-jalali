@@ -1,4 +1,4 @@
-# alirezafallah/laravel-php-jalali
+# fallahalireza/laravel-php-jalali
 
 پکیج مدرن، تغییرناپذیر (Immutable) و مبتنی بر مشخصات برای **تاریخ شمسی (هجری خورشیدی)** در PHP 8.3+
 همراه با یکپارچگی کامل با Laravel 11–13 — و همچنین یک مشخصهٔ مستقل از زبان،
@@ -46,7 +46,7 @@
 ## نصب
 
 ```bash
-composer require alirezafallah/laravel-php-jalali
+composer require fallahalireza/laravel-php-jalali
 ```
 
 تا پیش از انتشار روی Packagist، در پروژهٔ خود از Path Repository استفاده کنید:
@@ -54,10 +54,10 @@ composer require alirezafallah/laravel-php-jalali
 ```json
 {
     "repositories": [
-        { "type": "path", "url": "/srv/dev/packages/alirezafallah/laravel-php-jalali" }
+        { "type": "path", "url": "/srv/dev/packages/fallahalireza/laravel-php-jalali" }
     ],
     "require": {
-        "alirezafallah/laravel-php-jalali": "*@dev"
+        "fallahalireza/laravel-php-jalali": "*@dev"
     }
 }
 ```
@@ -65,9 +65,9 @@ composer require alirezafallah/laravel-php-jalali
 ## استفادهٔ هسته
 
 ```php
-use Alirezafallah\Jalali\JalaliDate;
-use Alirezafallah\Jalali\JalaliDateTime;
-use Alirezafallah\Jalali\MonthOverflow;
+use Fallahalireza\Jalali\JalaliDate;
+use Fallahalireza\Jalali\JalaliDateTime;
+use Fallahalireza\Jalali\MonthOverflow;
 
 // ساخت مقدار
 $date = JalaliDate::of(1403, 1, 1);                 // 1403-01-01
@@ -122,7 +122,7 @@ foreach (JalaliDate::of(1403, 12, 29)->until(JalaliDate::of(1404, 1, 2)) as $day
 ### تاریخ و زمان و منطقهٔ زمانی
 
 ```php
-use Alirezafallah\Jalali\JalaliDateTime;
+use Fallahalireza\Jalali\JalaliDateTime;
 
 $dt = JalaliDateTime::of(1403, 1, 1, 12, 30, 45, 123456, 'Asia/Tehran');
 $dt->toJalaliString();                               // "1403-01-01T12:30:45.123456+03:30"
@@ -145,7 +145,7 @@ JalaliDateTime::of(1400, 1, 2, 0, 30, 0, 0, 'Asia/Tehran')->hour; // 1
 ### عدد به حروف فارسی
 
 ```php
-use Alirezafallah\Jalali\Formatting\PersianNumberToWords;
+use Fallahalireza\Jalali\Formatting\PersianNumberToWords;
 
 PersianNumberToWords::convert(1403);        // "هزار و چهارصد و سه"
 PersianNumberToWords::convert(1403, true);  // "هزار و چهارصد و سوم"
@@ -175,8 +175,8 @@ return [
 ### Castهای Eloquent
 
 ```php
-use Alirezafallah\Jalali\Laravel\Casts\JalaliDateCast;
-use Alirezafallah\Jalali\Laravel\Casts\JalaliDateTimeCast;
+use Fallahalireza\Jalali\Laravel\Casts\JalaliDateCast;
+use Fallahalireza\Jalali\Laravel\Casts\JalaliDateTimeCast;
 
 final class Post extends Model
 {
@@ -201,9 +201,9 @@ $post->toArray()['publish_date'];                       // "1403-01-01"
 ### اعتبارسنجی
 
 ```php
-use Alirezafallah\Jalali\Laravel\Validation\JalaliDateRule;
-use Alirezafallah\Jalali\Laravel\Validation\JalaliDateTimeRule;
-use Alirezafallah\Jalali\Laravel\Validation\JalaliFormatRule;
+use Fallahalireza\Jalali\Laravel\Validation\JalaliDateRule;
+use Fallahalireza\Jalali\Laravel\Validation\JalaliDateTimeRule;
+use Fallahalireza\Jalali\Laravel\Validation\JalaliFormatRule;
 use Illuminate\Validation\Rule;
 
 $request->validate([
@@ -228,7 +228,7 @@ $request->validate([
 ### هلپر، Facade و Query Macroها
 
 ```php
-use Alirezafallah\Jalali\Laravel\Facades\Jalali;
+use Fallahalireza\Jalali\Laravel\Facades\Jalali;
 
 jalali_format($post->publish_date);                       // "1403/01/01"
 jalali_format($post->published_at, 'yyyy/MM/dd HH:mm');   // "1403/01/01 12:30"
@@ -288,10 +288,10 @@ Post::whereJalaliBetween('publish_date', '1403-01-01', '1403-01-31', inclusive: 
 از PHP در [`spec/SPEC.md`](spec/SPEC.md) تعریف شده‌اند. پکیج جلالی به‌صورت سه پکیج مستقل
 لاراولی وجود دارد که همگی تست‌های مشترک `spec/conformance/v1/` را پاس می‌کنند:
 
-- **PHP / Laravel PHP** — `alirezafallah/laravel-php-jalali` (همین مخزن).
-- **Go / Laravel Go** — `alirezafallah/laravel-go-jalali`
-  (`github.com/alirezafallah/laravel-go-jalali`).
-- **Rust / Laravel Rust** — `alirezafallah/laravel-rust-jalali`
+- **PHP / Laravel PHP** — `fallahalireza/laravel-php-jalali` (همین مخزن).
+- **Go / Laravel Go** — `fallahalireza/laravel-go-jalali`
+  (`github.com/fallahalireza/laravel-go-jalali`).
+- **Rust / Laravel Rust** — `fallahalireza/laravel-rust-jalali`
   (crate `laravel-rust-jalali`).
 
 ## کیفیت و توسعه

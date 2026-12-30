@@ -1,13 +1,13 @@
 # Usage
 
-All core types live in `Alirezafallah\Jalali` and are immutable. Examples below assume
-`use Alirezafallah\Jalali\{JalaliDate, JalaliDateTime, GregorianDate, MonthOverflow, Digits, Weekday, Period};`
+All core types live in `Fallahalireza\Jalali` and are immutable. Examples below assume
+`use Fallahalireza\Jalali\{JalaliDate, JalaliDateTime, GregorianDate, MonthOverflow, Digits, Weekday, Period};`
 as needed.
 
 ## Creating dates
 
 ```php
-use Alirezafallah\Jalali\JalaliDate;
+use Fallahalireza\Jalali\JalaliDate;
 
 $date = JalaliDate::of(1403, 1, 1);                 // 1403-01-01
 $date = new JalaliDate(1403, 1, 1);                 // equivalent
@@ -26,7 +26,7 @@ year outside `-61..3177` throws `InvalidDateException` or `UnsupportedYearExcept
 ### Parsing
 
 ```php
-use Alirezafallah\Jalali\JalaliDate;
+use Fallahalireza\Jalali\JalaliDate;
 
 JalaliDate::parse('1403/01/01');                        // flexible: - / . separators
 JalaliDate::parse('۱۴۰۳/۰۱/۰۱');                        // Persian digits are normalised
@@ -80,7 +80,7 @@ $date->isLastDayOfMonth();    // false
 Calendar helpers are available without objects:
 
 ```php
-use Alirezafallah\Jalali\Calendar\SolarHijri;
+use Fallahalireza\Jalali\Calendar\SolarHijri;
 
 SolarHijri::MIN_YEAR;                    // -61
 SolarHijri::MAX_YEAR;                    // 3177
@@ -95,7 +95,7 @@ SolarHijri::isValidDate(1404, 12, 30);   // false
 Every modification returns a new value. Month and year arithmetic defaults to `Clamp`.
 
 ```php
-use Alirezafallah\Jalali\{JalaliDate, MonthOverflow};
+use Fallahalireza\Jalali\{JalaliDate, MonthOverflow};
 
 JalaliDate::of(1403, 1, 1)->addDays(100);                    // 1403-04-08
 JalaliDate::of(1403, 1, 1)->subDays(1);                      // 1402-12-29
@@ -162,7 +162,7 @@ $range->toArray();                      // list<JalaliDate>
 ## Date-times and timezones
 
 ```php
-use Alirezafallah\Jalali\JalaliDateTime;
+use Fallahalireza\Jalali\JalaliDateTime;
 
 $dt = JalaliDateTime::of(1403, 1, 1, 12, 30, 45, 123456, 'Asia/Tehran');
 $dt->date;                                    // JalaliDate(1403, 1, 1)
@@ -224,7 +224,7 @@ $date->toLongString('en');                               // "Farvardin 1, 1403"
 ## Persian extras
 
 ```php
-use Alirezafallah\Jalali\Formatting\PersianNumberToWords;
+use Fallahalireza\Jalali\Formatting\PersianNumberToWords;
 
 PersianNumberToWords::convert(1403);        // "هزار و چهارصد و سه"
 PersianNumberToWords::convert(1403, true);  // "هزار و چهارصد و سوم"

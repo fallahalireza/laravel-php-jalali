@@ -1,4 +1,4 @@
-# alirezafallah/laravel-php-jalali
+# fallahalireza/laravel-php-jalali
 
 A modern, immutable, spec-driven **Jalali (Solar Hijri)** date library for PHP 8.3+ with
 complete Laravel 11–13 integration — plus a language-agnostic specification, shared
@@ -48,7 +48,7 @@ pass the same vectors).
 ## Installation
 
 ```bash
-composer require alirezafallah/laravel-php-jalali
+composer require fallahalireza/laravel-php-jalali
 ```
 
 Until the package is published on Packagist, use a path repository in your project:
@@ -56,10 +56,10 @@ Until the package is published on Packagist, use a path repository in your proje
 ```json
 {
     "repositories": [
-        { "type": "path", "url": "/srv/dev/packages/alirezafallah/laravel-php-jalali" }
+        { "type": "path", "url": "/srv/dev/packages/fallahalireza/laravel-php-jalali" }
     ],
     "require": {
-        "alirezafallah/laravel-php-jalali": "*@dev"
+        "fallahalireza/laravel-php-jalali": "*@dev"
     }
 }
 ```
@@ -67,10 +67,10 @@ Until the package is published on Packagist, use a path repository in your proje
 ## Core usage
 
 ```php
-use Alirezafallah\Jalali\JalaliDate;
-use Alirezafallah\Jalali\JalaliDateTime;
-use Alirezafallah\Jalali\MonthOverflow;
-use Alirezafallah\Jalali\Digits;
+use Fallahalireza\Jalali\JalaliDate;
+use Fallahalireza\Jalali\JalaliDateTime;
+use Fallahalireza\Jalali\MonthOverflow;
+use Fallahalireza\Jalali\Digits;
 
 // Creating values
 $date = JalaliDate::of(1403, 1, 1);                 // 1403-01-01
@@ -125,7 +125,7 @@ foreach (JalaliDate::of(1403, 12, 29)->until(JalaliDate::of(1404, 1, 2)) as $day
 ### Date-times and timezones
 
 ```php
-use Alirezafallah\Jalali\JalaliDateTime;
+use Fallahalireza\Jalali\JalaliDateTime;
 
 $dt = JalaliDateTime::of(1403, 1, 1, 12, 30, 45, 123456, 'Asia/Tehran');
 $dt->toJalaliString();                               // "1403-01-01T12:30:45.123456+03:30"
@@ -148,7 +148,7 @@ JalaliDateTime::of(1400, 1, 2, 0, 30, 0, 0, 'Asia/Tehran')->hour; // 1
 ### Number to Persian words
 
 ```php
-use Alirezafallah\Jalali\Formatting\PersianNumberToWords;
+use Fallahalireza\Jalali\Formatting\PersianNumberToWords;
 
 PersianNumberToWords::convert(1403);        // "هزار و چهارصد و سه"
 PersianNumberToWords::convert(1403, true);  // "هزار و چهارصد و سوم"
@@ -178,8 +178,8 @@ return [
 ### Eloquent casts
 
 ```php
-use Alirezafallah\Jalali\Laravel\Casts\JalaliDateCast;
-use Alirezafallah\Jalali\Laravel\Casts\JalaliDateTimeCast;
+use Fallahalireza\Jalali\Laravel\Casts\JalaliDateCast;
+use Fallahalireza\Jalali\Laravel\Casts\JalaliDateTimeCast;
 
 final class Post extends Model
 {
@@ -205,9 +205,9 @@ and compatible with SQL date functions.
 ### Validation
 
 ```php
-use Alirezafallah\Jalali\Laravel\Validation\JalaliDateRule;
-use Alirezafallah\Jalali\Laravel\Validation\JalaliDateTimeRule;
-use Alirezafallah\Jalali\Laravel\Validation\JalaliFormatRule;
+use Fallahalireza\Jalali\Laravel\Validation\JalaliDateRule;
+use Fallahalireza\Jalali\Laravel\Validation\JalaliDateTimeRule;
+use Fallahalireza\Jalali\Laravel\Validation\JalaliFormatRule;
 use Illuminate\Validation\Rule;
 
 $request->validate([
@@ -232,7 +232,7 @@ Messages are localized (Persian and English) and support `:attribute` / `:format
 ### Helper, facade and query macros
 
 ```php
-use Alirezafallah\Jalali\Laravel\Facades\Jalali;
+use Fallahalireza\Jalali\Laravel\Facades\Jalali;
 
 jalali_format($post->publish_date);                       // "1403/01/01"
 jalali_format($post->published_at, 'yyyy/MM/dd HH:mm');   // "1403/01/01 12:30"
@@ -292,10 +292,10 @@ The calendar rules, formats, parsing rules, locale data and conformance vectors 
 independently of PHP in [`spec/SPEC.md`](spec/SPEC.md). The same Jalali package exists as
 three independent Laravel packages that all pass the shared `spec/conformance/v1/` vectors:
 
-- **PHP / Laravel PHP** — `alirezafallah/laravel-php-jalali` (this repository).
-- **Go / Laravel Go** — `alirezafallah/laravel-go-jalali`
-  (`github.com/alirezafallah/laravel-go-jalali`).
-- **Rust / Laravel Rust** — `alirezafallah/laravel-rust-jalali`
+- **PHP / Laravel PHP** — `fallahalireza/laravel-php-jalali` (this repository).
+- **Go / Laravel Go** — `fallahalireza/laravel-go-jalali`
+  (`github.com/fallahalireza/laravel-go-jalali`).
+- **Rust / Laravel Rust** — `fallahalireza/laravel-rust-jalali`
   (crate `laravel-rust-jalali`).
 
 See [spec/SPEC.md](spec/SPEC.md) for the normative rules and

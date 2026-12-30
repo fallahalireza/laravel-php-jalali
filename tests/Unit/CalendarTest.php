@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-use Alirezafallah\Jalali\Calendar\SolarHijri;
-use Alirezafallah\Jalali\Exceptions\InvalidDateException;
-use Alirezafallah\Jalali\Exceptions\UnsupportedYearException;
-use Alirezafallah\Jalali\GregorianDate;
-use Alirezafallah\Jalali\JalaliDate;
-use Alirezafallah\Jalali\Weekday;
+use Fallahalireza\Jalali\Calendar\SolarHijri;
+use Fallahalireza\Jalali\Exceptions\InvalidDateException;
+use Fallahalireza\Jalali\Exceptions\UnsupportedYearException;
+use Fallahalireza\Jalali\GregorianDate;
+use Fallahalireza\Jalali\JalaliDate;
+use Fallahalireza\Jalali\Weekday;
 
 it('converts known Jalali dates to Gregorian and back', function (int $jy, int $jm, int $jd, int $gy, int $gm, int $gd) {
     $jalali = JalaliDate::of($jy, $jm, $jd);

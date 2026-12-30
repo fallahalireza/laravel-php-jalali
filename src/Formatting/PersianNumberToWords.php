@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Alirezafallah\Jalali\Formatting;
+namespace Fallahalireza\Jalali\Formatting;
 
 use InvalidArgumentException;
 

@@ -1,6 +1,6 @@
 # Laravel integration
 
-The Laravel layer is auto-discovered through `Alirezafallah\Jalali\Laravel\JalaliServiceProvider`.
+The Laravel layer is auto-discovered through `Fallahalireza\Jalali\Laravel\JalaliServiceProvider`.
 It reads configuration from `config/jalali.php` (see
 [Installation and setup](installation-and-setup.md#configuration)) and uses the
 `jalali.*` keys for timezone, locale, digits, week start and database format.
@@ -11,8 +11,8 @@ Use `JalaliDateCast` for `DATE` columns and `JalaliDateTimeCast` for `DATETIME`/
 columns.
 
 ```php
-use Alirezafallah\Jalali\Laravel\Casts\JalaliDateCast;
-use Alirezafallah\Jalali\Laravel\Casts\JalaliDateTimeCast;
+use Fallahalireza\Jalali\Laravel\Casts\JalaliDateCast;
+use Fallahalireza\Jalali\Laravel\Casts\JalaliDateTimeCast;
 
 final class Post extends Model
 {
@@ -61,7 +61,7 @@ Gregorian and Jalali values cannot be mixed in the same column without migration
 Three rules and matching `Rule` macros are available:
 
 ```php
-use Alirezafallah\Jalali\Laravel\Validation\{
+use Fallahalireza\Jalali\Laravel\Validation\{
     JalaliDateRule,
     JalaliDateTimeRule,
     JalaliFormatRule,
@@ -128,7 +128,7 @@ The helper is intentionally named `jalali_format()` so it does not collide with 
 ## Facade and manager
 
 ```php
-use Alirezafallah\Jalali\Laravel\Facades\Jalali;
+use Fallahalireza\Jalali\Laravel\Facades\Jalali;
 
 Jalali::now();
 Jalali::today();

@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-namespace Alirezafallah\Jalali\Laravel;
+namespace Fallahalireza\Jalali\Laravel;
 
-use Alirezafallah\Jalali\Calendar\SolarHijri;
-use Alirezafallah\Jalali\Digits;
-use Alirezafallah\Jalali\GregorianDate;
-use Alirezafallah\Jalali\JalaliDate;
-use Alirezafallah\Jalali\JalaliDateTime;
-use Alirezafallah\Jalali\Locale;
-use Alirezafallah\Jalali\Locales;
-use Alirezafallah\Jalali\Support\Timezone;
-use Alirezafallah\Jalali\Weekday;
 use DateTimeInterface;
 use DateTimeZone;
+use Fallahalireza\Jalali\Calendar\SolarHijri;
+use Fallahalireza\Jalali\Digits;
+use Fallahalireza\Jalali\GregorianDate;
+use Fallahalireza\Jalali\JalaliDate;
+use Fallahalireza\Jalali\JalaliDateTime;
+use Fallahalireza\Jalali\Locale;
+use Fallahalireza\Jalali\Locales;
+use Fallahalireza\Jalali\Support\Timezone;
+use Fallahalireza\Jalali\Weekday;
 use InvalidArgumentException;
 use Psr\Clock\ClockInterface;
 

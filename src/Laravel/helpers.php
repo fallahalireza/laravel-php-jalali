@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-use Alirezafallah\Jalali\Digits;
-use Alirezafallah\Jalali\JalaliDate;
-use Alirezafallah\Jalali\JalaliDateTime;
-use Alirezafallah\Jalali\Laravel\JalaliManager;
-use Alirezafallah\Jalali\Locale;
+use Fallahalireza\Jalali\Digits;
+use Fallahalireza\Jalali\JalaliDate;
+use Fallahalireza\Jalali\JalaliDateTime;
+use Fallahalireza\Jalali\Laravel\JalaliManager;
+use Fallahalireza\Jalali\Locale;
 
 if (! function_exists('jalali_format')) {
     /**

@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Alirezafallah\Jalali\Formatting;
+namespace Fallahalireza\Jalali\Formatting;
 
-use Alirezafallah\Jalali\Exceptions\InvalidPatternException;
+use Fallahalireza\Jalali\Exceptions\InvalidPatternException;
 
 /**
  * Splits a date pattern into literal chunks and letter runs (tokens).

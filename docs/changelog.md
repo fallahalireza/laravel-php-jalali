@@ -9,7 +9,7 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
-- Framework-independent core (`Alirezafallah\Jalali`):
+- Framework-independent core (`Fallahalireza\Jalali`):
   - Borkowski Solar Hijri calendar engine exact for Jalali years -61..3177
     (`SolarHijri`).
   - Immutable `JalaliDate`, `JalaliDateTime`, `GregorianDate`, `Period` and `DateRange`.

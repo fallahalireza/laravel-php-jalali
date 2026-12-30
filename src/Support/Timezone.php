@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Alirezafallah\Jalali\Support;
+namespace Fallahalireza\Jalali\Support;
 
 use DateTimeZone;
 

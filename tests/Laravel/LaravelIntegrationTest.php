@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-use Alirezafallah\Jalali\Digits;
-use Alirezafallah\Jalali\GregorianDate;
-use Alirezafallah\Jalali\JalaliDate;
-use Alirezafallah\Jalali\JalaliDateTime;
-use Alirezafallah\Jalali\Laravel\Facades\Jalali;
-use Alirezafallah\Jalali\Laravel\JalaliManager;
-use Alirezafallah\Jalali\Tests\Support\FixedClock;
-use Alirezafallah\Jalali\Tests\Support\Models\CalendarEvent;
-use Alirezafallah\Jalali\Weekday;
 use Carbon\Carbon;
+use Fallahalireza\Jalali\Digits;
+use Fallahalireza\Jalali\GregorianDate;
+use Fallahalireza\Jalali\JalaliDate;
+use Fallahalireza\Jalali\JalaliDateTime;
+use Fallahalireza\Jalali\Laravel\Facades\Jalali;
+use Fallahalireza\Jalali\Laravel\JalaliManager;
+use Fallahalireza\Jalali\Tests\Support\FixedClock;
+use Fallahalireza\Jalali\Tests\Support\Models\CalendarEvent;
+use Fallahalireza\Jalali\Weekday;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;

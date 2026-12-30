@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-use Alirezafallah\Jalali\Exceptions\InvalidDateException;
-use Alirezafallah\Jalali\Exceptions\InvalidPatternException;
-use Alirezafallah\Jalali\Exceptions\ParseException;
-use Alirezafallah\Jalali\Exceptions\UnsupportedYearException;
-use Alirezafallah\Jalali\JalaliDate;
-use Alirezafallah\Jalali\JalaliDateTime;
-use Alirezafallah\Jalali\Tests\Support\FixedClock;
+use Fallahalireza\Jalali\Exceptions\InvalidDateException;
+use Fallahalireza\Jalali\Exceptions\InvalidPatternException;
+use Fallahalireza\Jalali\Exceptions\ParseException;
+use Fallahalireza\Jalali\Exceptions\UnsupportedYearException;
+use Fallahalireza\Jalali\JalaliDate;
+use Fallahalireza\Jalali\JalaliDateTime;
+use Fallahalireza\Jalali\Tests\Support\FixedClock;
 
 it('creates datetimes and validates time components', function () {
     $dt = JalaliDateTime::of(1403, 1, 1, 12, 30, 45, 123456, 'Asia/Tehran');

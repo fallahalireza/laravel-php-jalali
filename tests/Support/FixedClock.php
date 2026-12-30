@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Alirezafallah\Jalali\Tests\Support;
+namespace Fallahalireza\Jalali\Tests\Support;
 
 use DateTimeImmutable;
 use Psr\Clock\ClockInterface;

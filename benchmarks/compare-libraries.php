@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 require __DIR__.'/../vendor/autoload.php';
 
-use Alirezafallah\Jalali\JalaliDate;
-use Alirezafallah\Jalali\MonthOverflow;
 use Carbon\Carbon;
+use Fallahalireza\Jalali\JalaliDate;
+use Fallahalireza\Jalali\MonthOverflow;
 use Hekmatinasser\Verta\Verta;
 use Morilog\Jalali\Jalalian;
 
@@ -30,7 +30,7 @@ for ($i = 0; $i < N; $i++) {
 
 $libs = [];
 
-$libs['alirezafallah'] = [
+$libs['fallahalireza'] = [
     'g2j' => static function () use ($gregorian): array {
         $out = [];
         foreach ($gregorian as [$y, $m, $d]) {
@@ -208,7 +208,7 @@ echo "Correctness (xxh64 of all outputs must match across libraries):\n";
 foreach ($ops as $op) {
     $h = $hashes[$op];
     $ok = count(array_unique($h)) === 1 ? 'MATCH' : 'MISMATCH';
-    echo sprintf("  %-10s %s  ours=%s\n", $op, $ok, $h['alirezafallah']);
+    echo sprintf("  %-10s %s  ours=%s\n", $op, $ok, $h['fallahalireza']);
     if ($ok === 'MISMATCH') {
         foreach ($h as $lib => $hash) {
             echo "    $lib: $hash\n";
@@ -216,9 +216,9 @@ foreach ($ops as $op) {
     }
 }
 echo "\nMedian time per 20,000 operations (ms) and ns/op:\n";
-echo sprintf("%-10s %14s %14s %14s   %s\n", 'operation', 'alirezafallah', 'morilog', 'verta', 'speedup vs morilog/verta');
+echo sprintf("%-10s %14s %14s %14s   %s\n", 'operation', 'fallahalireza', 'morilog', 'verta', 'speedup vs morilog/verta');
 foreach ($ops as $op) {
-    $o = $results[$op]['alirezafallah'];
+    $o = $results[$op]['fallahalireza'];
     $m = $results[$op]['morilog'];
     $v = $results[$op]['verta'];
     echo sprintf(

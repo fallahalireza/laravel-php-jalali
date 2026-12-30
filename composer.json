@@ -1,10 +1,10 @@
 {
-    "name": "alirezafallah/laravel-php-jalali",
+    "name": "fallahalireza/laravel-php-jalali",
     "description": "A modern, immutable, spec-driven Jalali (Solar Hijri) date library for Laravel PHP.",
     "type": "library",
     "license": "MIT",
     "keywords": [
-        "alirezafallah",
+        "fallahalireza",
         "laravel",
         "jalali",
         "shamsi",
@@ -12,7 +12,7 @@
         "solar-hijri",
         "calendar"
     ],
-    "homepage": "https://github.com/alirezafallah/laravel-php-jalali",
+    "homepage": "https://github.com/fallahalireza/laravel-php-jalali",
     "authors": [
         {
             "name": "Alireza Fallah",
@@ -45,7 +45,7 @@
     },
     "autoload": {
         "psr-4": {
-            "Alirezafallah\\Jalali\\": "src/"
+            "Fallahalireza\\Jalali\\": "src/"
         },
         "files": [
             "src/Laravel/helpers.php"
@@ -53,16 +53,16 @@
     },
     "autoload-dev": {
         "psr-4": {
-            "Alirezafallah\\Jalali\\Tests\\": "tests/"
+            "Fallahalireza\\Jalali\\Tests\\": "tests/"
         }
     },
     "extra": {
         "laravel": {
             "providers": [
-                "Alirezafallah\\Jalali\\Laravel\\JalaliServiceProvider"
+                "Fallahalireza\\Jalali\\Laravel\\JalaliServiceProvider"
             ],
             "aliases": {
-                "Jalali": "Alirezafallah\\Jalali\\Laravel\\Facades\\Jalali"
+                "Jalali": "Fallahalireza\\Jalali\\Laravel\\Facades\\Jalali"
             }
         }
     },

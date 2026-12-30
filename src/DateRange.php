@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Alirezafallah\Jalali;
+namespace Fallahalireza\Jalali;
 
 use ArrayIterator;
 use Countable;

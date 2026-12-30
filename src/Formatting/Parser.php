@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Alirezafallah\Jalali\Formatting;
+namespace Fallahalireza\Jalali\Formatting;
 
-use Alirezafallah\Jalali\Calendar\SolarHijri;
-use Alirezafallah\Jalali\Exceptions\InvalidPatternException;
-use Alirezafallah\Jalali\Exceptions\ParseException;
-use Alirezafallah\Jalali\Locale;
-use Alirezafallah\Jalali\Support\OffsetTimezone;
-use Alirezafallah\Jalali\Weekday;
 use DateTimeZone;
+use Fallahalireza\Jalali\Calendar\SolarHijri;
+use Fallahalireza\Jalali\Exceptions\InvalidPatternException;
+use Fallahalireza\Jalali\Exceptions\ParseException;
+use Fallahalireza\Jalali\Locale;
+use Fallahalireza\Jalali\Support\OffsetTimezone;
+use Fallahalireza\Jalali\Weekday;
 
 /**
  * Strict, pattern-based parser. Input is normalised (Persian/Arabic digits, Arabic

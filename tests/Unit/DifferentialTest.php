@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-use Alirezafallah\Jalali\GregorianDate;
-use Alirezafallah\Jalali\JalaliDate;
 use Carbon\Carbon;
+use Fallahalireza\Jalali\GregorianDate;
+use Fallahalireza\Jalali\JalaliDate;
 use Hekmatinasser\Verta\Verta;
 use Morilog\Jalali\Jalalian;
 

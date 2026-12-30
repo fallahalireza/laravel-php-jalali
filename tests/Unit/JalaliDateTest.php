@@ -2,21 +2,21 @@
 
 declare(strict_types=1);
 
-use Alirezafallah\Jalali\DateRange;
-use Alirezafallah\Jalali\Digits;
-use Alirezafallah\Jalali\Exceptions\InvalidDateException;
-use Alirezafallah\Jalali\Exceptions\InvalidLocaleException;
-use Alirezafallah\Jalali\Exceptions\InvalidPatternException;
-use Alirezafallah\Jalali\Exceptions\ParseException;
-use Alirezafallah\Jalali\Exceptions\UnsupportedYearException;
-use Alirezafallah\Jalali\GregorianDate;
-use Alirezafallah\Jalali\JalaliDate;
-use Alirezafallah\Jalali\Locales;
-use Alirezafallah\Jalali\Month;
-use Alirezafallah\Jalali\MonthOverflow;
-use Alirezafallah\Jalali\Period;
-use Alirezafallah\Jalali\Tests\Support\FixedClock;
-use Alirezafallah\Jalali\Weekday;
+use Fallahalireza\Jalali\DateRange;
+use Fallahalireza\Jalali\Digits;
+use Fallahalireza\Jalali\Exceptions\InvalidDateException;
+use Fallahalireza\Jalali\Exceptions\InvalidLocaleException;
+use Fallahalireza\Jalali\Exceptions\InvalidPatternException;
+use Fallahalireza\Jalali\Exceptions\ParseException;
+use Fallahalireza\Jalali\Exceptions\UnsupportedYearException;
+use Fallahalireza\Jalali\GregorianDate;
+use Fallahalireza\Jalali\JalaliDate;
+use Fallahalireza\Jalali\Locales;
+use Fallahalireza\Jalali\Month;
+use Fallahalireza\Jalali\MonthOverflow;
+use Fallahalireza\Jalali\Period;
+use Fallahalireza\Jalali\Tests\Support\FixedClock;
+use Fallahalireza\Jalali\Weekday;
 
 it('creates dates and exposes calendar helpers', function () {
     $date = JalaliDate::of(1403, 1, 1);

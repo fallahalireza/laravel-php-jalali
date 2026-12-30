@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Alirezafallah\Jalali\Formatting;
+namespace Fallahalireza\Jalali\Formatting;
 
-use Alirezafallah\Jalali\Digits;
+use Fallahalireza\Jalali\Digits;
 
 /**
  * Locale-independent input normalisation used by the parser.

@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-use Alirezafallah\Jalali\Calendar\SolarHijri;
-use Alirezafallah\Jalali\GregorianDate;
-use Alirezafallah\Jalali\JalaliDate;
-use Alirezafallah\Jalali\Month;
-use Alirezafallah\Jalali\MonthOverflow;
-use Alirezafallah\Jalali\Weekday;
+use Fallahalireza\Jalali\Calendar\SolarHijri;
+use Fallahalireza\Jalali\GregorianDate;
+use Fallahalireza\Jalali\JalaliDate;
+use Fallahalireza\Jalali\Month;
+use Fallahalireza\Jalali\MonthOverflow;
+use Fallahalireza\Jalali\Weekday;
 
 it('satisfies calendar invariants on deterministic pseudo-random dates', function () {
     mt_srand(20260321);
