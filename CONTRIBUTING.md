@@ -44,8 +44,11 @@ directory to `alirezafallah/laravel-go-jalali` and `alirezafallah/laravel-rust-j
 - **Tests:** add tests for every behavioural change, including edge cases (leap years,
   month ends, DST transitions, Persian/Arabic digits, locale names).
 - **Style:** run `composer format` (Pint, Laravel preset) and keep `strict_types=1`.
-- **Spec and ports:** if you add a vector or change a data file, keep the Go and Rust
-  conformance suites in sync once those ports exist.
+- **Spec and ports:** if you add a vector or change a data file, sync the `spec/`
+  directory to the Go package (`alirezafallah/laravel-go-jalali`) and Rust package
+  (`alirezafallah/laravel-rust-jalali`) and run their conformance tests too.
+- **Documentation:** update the relevant guide in `docs/` when changing behaviour or
+  public APIs.
 
 ## Data files
 

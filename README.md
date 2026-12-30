@@ -1,22 +1,26 @@
 # alirezafallah/laravel-php-jalali
 
 A modern, immutable, spec-driven **Jalali (Solar Hijri)** date library for PHP 8.3+ with
-first-class, optional Laravel 11–13 integration — plus a language-agnostic specification,
-shared conformance vectors, and working Go and Rust ports (PHP, Go and Rust all pass the
-same vectors).
+complete Laravel 11–13 integration — plus a language-agnostic specification, shared
+conformance vectors, and independent Go and Rust sibling packages (PHP, Go and Rust all
+pass the same vectors).
 
 <p dir="rtl"><a href="README.fa.md">مستندات فارسی</a></p>
 
 ## Highlights
 
 - **Correct by construction:** Borkowski algorithm with the leap-year break table; exact for
-  Jalali years **-61 … 3177**. Verified day-by-day against ICU's Persian calendar
-  (1300–1500) and two established PHP libraries (1390–1450), plus property-based tests and
-  a full 1.18M-day round-trip check in the test-suite.
-- **Zero runtime dependencies:** the core needs only PHP 8.3+ and `psr/clock`. Laravel,
-  Carbon and `ext-intl` are optional.
+  Jalali years **-61 … 3177** (3,239 years, 1,183,020 days). All three language packages
+  pass the shared 15,193 conformance vectors and a full-range round trip. Verified against
+  `jalaali-js` for all 3,239 years (0 mismatches) and day-by-day against
+  `morilog/jalali` and `hekmatinasser/verta` for 166,550 days (0 mismatches). ICU's
+  Persian calendar agrees for 454 of 456 years; the two historical leap-placement
+  differences (1503 and 1602) are documented in [docs/correctness.md](docs/correctness.md).
 - **Immutable value objects:** `JalaliDate`, `JalaliDateTime`, `GregorianDate`, `Period`,
   `DateRange`, strict types, enums and native exceptions.
+- **No Carbon or `DateTime` dependency in the core:** date-only operations use pure integer
+  JDN arithmetic; the package requires the Illuminate 11–13 components for its Laravel
+  layer, while Carbon and `ext-intl` remain optional.
 - **Explicit calendar semantics:** `addMonths()` / `addYears()` take a `MonthOverflow`
   mode (`Clamp` or `Overflow`); `startOfWeek()` defaults to Saturday; every diff is signed
   and documented.
@@ -27,15 +31,19 @@ same vectors).
   normalization. Locales: `fa-IR`, `fa-AF` (Afghan month names), `en`.
 - **Persian extras:** word-form dates (`بیست و یکم فروردین هزار و چهارصد و سه`), Persian
   number-to-words and relative time (`۲ روز پیش`).
-- **Laravel integration:** Eloquent casts, validation rules with Persian messages, a Blade
-  `<x-jalali-date>` component, `jalali_format()` helper, facade, query macros and config.
+- **Laravel integration:** Eloquent casts, validation rules with Persian/English messages,
+  a Blade `<x-jalali-date>` component, `jalali_format()` helpers, facade, query macros and
+  config.
 - **Proven quality:** PHPStan level max (Larastan), Laravel Pint, Pest, ICU/competitor
-  differential tests, shared conformance suite, benchmarks.
+  differential tests, shared conformance suite, architecture tests and benchmarks.
 
 ## Requirements
 
 - PHP `^8.3` (tested on 8.3, 8.4, 8.5)
-- Laravel 11, 12 or 13 for the optional Laravel layer (`illuminate/support ^11|^12|^13`)
+- Laravel 11, 12 or 13 components (`illuminate/contracts`, `database`, `support`,
+  `validation`, `view`: `^11|^12|^13`)
+- Optional: `ext-intl` (ICU differential test and `IntlDateFormatter` interop),
+  `nesbot/carbon` (Carbon interoperability)
 
 ## Installation
 
@@ -260,21 +268,23 @@ Latin digits unless you pass a digit style or configure `jalali.digits`.
 
 | | This package | morilog/jalali | hekmatinasser/verta |
 |---|---|---|---|
-| Supported range (verified) | -61 … 3177 | 33-year cycle limits/edge bugs | has known timezone/offset bugs |
+| Supported range (verified) | -61 … 3177 (3,239 years) | 33-year cycle | Carbon-based |
 | Immutable value objects | ✅ | ❌ | ❌ |
 | Explicit month overflow mode | ✅ Clamp / Overflow | ❌ | ❌ |
 | Civil date vs exact instant | ✅ | ❌ | ❌ |
 | DST gap/overlap handling | ✅ | ❌ | ❌ |
 | Afghan month names (`fa-AF`) | ✅ | ❌ | ❌ |
 | Laravel casts, rules, Blade, scopes | ✅ built-in | partial | partial |
-| Zero runtime dependencies (core) | ✅ | ❌ | ❌ |
+| Framework-independent core | ✅ | ❌ | ❌ |
 | Shared cross-language spec + vectors | ✅ | ❌ | ❌ |
 | ICU + competitor differential tests | ✅ | N/A | N/A |
 | Import collision of `jalali()` helper | avoided (`jalali_format`) | defines `jdate`/`jstr` | defines `jalali()` |
 
-See [docs/benchmarks.md](docs/benchmarks.md) for measured numbers (in short: core
-conversion/format operations are several times faster than morilog/jalali and roughly an
-order of magnitude faster than verta in the bundled micro-benchmark).
+See [docs/benchmarks.md](docs/benchmarks.md) for measured numbers and methodology. In a
+representative production-like PHP-FPM run (opcache on, JIT off), the core operations were
+**1.9x to 18.7x faster than Verta** and **3.8x to 134x faster than Morilog** (timings vary
+between runs); the bundled benchmark hashes all outputs across libraries to keep the
+comparison equivalent.
 
 ## Cross-language packages (PHP / Go / Rust)
 
@@ -308,9 +318,18 @@ The PHP test-suite contains 171+ tests / 34,500+ assertions and runs on PHP 8.3,
 ## Documentation
 
 - [فارسی](README.fa.md)
-- [Specification](spec/SPEC.md)
+- [Documentation index](docs/README.md)
+- [Introduction](docs/introduction.md)
+- [Installation and setup](docs/installation-and-setup.md)
+- [Usage](docs/usage.md)
+- [Laravel integration](docs/laravel-integration.md)
+- [Formatting and parsing](docs/formatting-and-parsing.md)
+- [Arithmetic and timezones](docs/arithmetic-and-timezones.md)
+- [Correctness](docs/correctness.md)
 - [Benchmarks](docs/benchmarks.md)
+- [API reference](docs/api-reference.md)
 - [Migration guide](docs/migration.md)
+- [Specification](spec/SPEC.md)
 - [Changelog](CHANGELOG.md)
 
 ## License

@@ -7,5 +7,4 @@
 /pint.json export-ignore
 /tests export-ignore
 /tools export-ignore
-/go export-ignore
-/rust export-ignore
+/docs export-ignore

@@ -13,8 +13,8 @@ use PhpBench\Attributes\Iterations;
 use PhpBench\Attributes\Revs;
 
 /**
- * Compares core operations with morilog/jalali and hekmatinasser/verta on the same
- * 10,000 pseudo-random dates. Run with: composer bench
+ * Compares equivalent core operations with morilog/jalali 3.5 and hekmatinasser/verta 9.3
+ * on the same 10,000 pseudo-random dates. Run with: composer bench
  */
 #[BeforeMethods('setUp')]
 #[Revs(5)]
@@ -28,7 +28,10 @@ final class ConversionBench
     private array $jalali = [];
 
     /** @var list<string> */
-    private array $jalaliStrings = [];
+    private array $jalaliSlashStrings = [];
+
+    /** @var list<string> */
+    private array $gregorianStrings = [];
 
     private int $sink = 0;
 
@@ -42,12 +45,15 @@ final class ConversionBench
             $gd = mt_rand(1, 28);
 
             $this->gregorian[] = [$gy, $gm, $gd];
+            $this->gregorianStrings[] = sprintf('%04d-%02d-%02d 12:00:00', $gy, $gm, $gd);
 
             $date = JalaliDate::fromGregorian($gy, $gm, $gd);
             $this->jalali[] = [$date->year, $date->month, $date->day];
-            $this->jalaliStrings[] = $date->format('yyyy/MM/dd');
+            $this->jalaliSlashStrings[] = sprintf('%04d/%02d/%02d', $date->year, $date->month, $date->day);
         }
     }
+
+    // --- Gregorian -> Jalali -------------------------------------------------
 
     public function benchOursGregorianToJalali(): void
     {
@@ -66,11 +72,13 @@ final class ConversionBench
 
     public function benchVertaGregorianToJalali(): void
     {
-        foreach ($this->gregorian as [$y, $m, $d]) {
-            $date = new Verta(sprintf('%04d-%02d-%02d 12:00:00', $y, $m, $d));
+        foreach ($this->gregorianStrings as $value) {
+            $date = new Verta($value);
             $this->sink += (int) $date->format('j');
         }
     }
+
+    // --- Jalali -> Gregorian -------------------------------------------------
 
     public function benchOursJalaliToGregorian(): void
     {
@@ -78,6 +86,22 @@ final class ConversionBench
             $this->sink += JalaliDate::of($y, $m, $d)->toGregorian()->day;
         }
     }
+
+    public function benchMorilogJalaliToGregorian(): void
+    {
+        foreach ($this->jalali as [$y, $m, $d]) {
+            $this->sink += (new Jalalian($y, $m, $d))->toCarbon()->day;
+        }
+    }
+
+    public function benchVertaJalaliToGregorian(): void
+    {
+        foreach ($this->jalali as [$y, $m, $d]) {
+            $this->sink += Verta::createJalaliDate($y, $m, $d)->toCarbon()->day;
+        }
+    }
+
+    // --- Format --------------------------------------------------------------
 
     public function benchOursFormat(): void
     {
@@ -95,17 +119,35 @@ final class ConversionBench
 
     public function benchVertaFormat(): void
     {
-        foreach ($this->gregorian as [$y, $m, $d]) {
-            $this->sink += strlen((new Verta(sprintf('%04d-%02d-%02d 12:00:00', $y, $m, $d)))->format('Y/m/d'));
+        foreach ($this->jalali as [$y, $m, $d]) {
+            $this->sink += strlen(Verta::createJalaliDate($y, $m, $d)->format('Y/m/d'));
         }
     }
 
+    // --- Parse ---------------------------------------------------------------
+
     public function benchOursParse(): void
     {
-        foreach ($this->jalaliStrings as $value) {
+        foreach ($this->jalaliSlashStrings as $value) {
             $this->sink += JalaliDate::parse($value)->day;
         }
     }
+
+    public function benchMorilogParse(): void
+    {
+        foreach ($this->jalaliSlashStrings as $value) {
+            $this->sink += Jalalian::fromFormat('Y/m/d', $value)->getDay();
+        }
+    }
+
+    public function benchVertaParse(): void
+    {
+        foreach ($this->jalaliSlashStrings as $value) {
+            $this->sink += (int) Verta::parse($value)->format('j');
+        }
+    }
+
+    // --- Month arithmetic ----------------------------------------------------
 
     public function benchOursAddMonths(): void
     {
@@ -114,6 +156,22 @@ final class ConversionBench
         }
     }
 
+    public function benchMorilogAddMonths(): void
+    {
+        foreach ($this->jalali as [$y, $m, $d]) {
+            $this->sink += (new Jalalian($y, $m, $d))->addMonths(5)->getDay();
+        }
+    }
+
+    public function benchVertaAddMonths(): void
+    {
+        foreach ($this->jalali as [$y, $m, $d]) {
+            $this->sink += (int) Verta::createJalaliDate($y, $m, $d)->addMonths(5)->format('j');
+        }
+    }
+
+    // --- Day arithmetic ------------------------------------------------------
+
     public function benchOursAddDays(): void
     {
         foreach ($this->jalali as [$y, $m, $d]) {
@@ -121,10 +179,17 @@ final class ConversionBench
         }
     }
 
-    public function benchOursWeekday(): void
+    public function benchMorilogAddDays(): void
     {
         foreach ($this->jalali as [$y, $m, $d]) {
-            $this->sink += JalaliDate::of($y, $m, $d)->weekday()->value;
+            $this->sink += (new Jalalian($y, $m, $d))->addDays(100)->getDay();
+        }
+    }
+
+    public function benchVertaAddDays(): void
+    {
+        foreach ($this->jalali as [$y, $m, $d]) {
+            $this->sink += (int) Verta::createJalaliDate($y, $m, $d)->addDays(100)->format('j');
         }
     }
 }

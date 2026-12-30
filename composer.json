@@ -72,6 +72,8 @@
         "lint": "pint --test",
         "format": "pint",
         "bench": "phpbench run benchmarks --report=default",
+        "bench:compare": "php -d opcache.enable_cli=1 -d opcache.jit=disable benchmarks/compare-libraries.php",
+        "bench:core": "php -d opcache.enable_cli=1 -d opcache.jit_buffer_size=64M -d opcache.jit=tracing benchmarks/bench-core.php",
         "vectors": "php tools/generate-vectors.php"
     },
     "config": {
